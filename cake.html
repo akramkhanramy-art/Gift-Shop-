@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Cake Shop</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ================= Body ================= */
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  /* background: #2f1f17; */
+    /* background: linear-gradient(270deg,#c4001d,#ff4d6d,#ff9a9a); */
+    background:#c4001d;
+
+
+  overflow-x: hidden;
+}
+
+/* ================= Navbar ================= */
+.navbar-custom {
+  /* background: #4b2f2f; */
+    /* background: linear-gradient(270deg,#c4001d,#ff4d6d,#ff9a9a); */
+    background:#b8001c;
+    
+
+
+  padding: 15px 0;
+}
+.navbar-custom .nav-link { color:#fff !important; font-size:18px; margin:0 15px; transition:0.3s; }
+.navbar-custom .nav-link:hover { color:#ffd6d6 !important; }
+.navbar-custom .nav-link.active { font-weight:bold; border-bottom:2px solid #ffd6d6; }
+
+/* ================= Banner ================= */
+.banner-container { position:relative; height:100vh; overflow:hidden; }
+.ultra-cake-banner {
+  width:100%; height:100%;
+  background:url('https://images.unsplash.com/photo-1601924928303-3f93d87f74f7') center/cover no-repeat;
+  background-size:cover;
+  position:relative;
+}
+.ultra-cake-banner::before {
+  content:'';
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  background: linear-gradient(135deg, rgba(255,200,200,0.6), rgba(255,150,150,0.6));
+  z-index:1;
+  mix-blend-mode: overlay;
+}
+
+/* Floating sugar particles */
+.sugar-particle {
+  position:absolute;
+  width:8px; height:8px;
+  background: rgba(255,255,255,0.4);
+  border-radius:50%;
+  pointer-events:none;
+  animation:sugarFloat 10s linear infinite;
+}
+@keyframes sugarFloat {
+  0% { transform: translateY(0) translateX(0) rotate(0deg);}
+  100% { transform: translateY(-1200px) translateX(30px) rotate(360deg);}
+}
+
+/* Banner Text */
+.banner-content {
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  z-index:2; text-align:center; color:#ffffff;
+}
+.banner-title {
+  font-size:4rem; font-weight:900; text-shadow:2px 2px 25px #e69797;
+  animation:textPop 1.5s ease-out forwards;
+  background: linear-gradient(45deg,#ffffff,#ffffff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.banner-subtitle {
+  font-size:1.5rem; margin:15px 0 30px; text-shadow:1px 1px 15px #000;
+  animation:subtitlePop 1.5s ease-out forwards;
+}
+
+/* Buttons molten icing effect */
+.btn-gradient {
+  background: linear-gradient(90deg,#ff7e5f,#feb47b);
+  color:#fff; font-weight:700; padding:12px 40px; border-radius:50px;
+  border:none; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: all 0.5s ease; position: relative; overflow:hidden;
+}
+.btn-gradient::after {
+  content:'';
+  position:absolute; top:0; left:-75%; width:50%; height:100%;
+  background: rgba(255,255,255,0.3); transform: skewX(-20deg);
+  transition: all 0.7s ease;
+}
+.btn-gradient:hover::after { left:125%; }
+.btn-gradient:hover { transform: scale(1.05); }
+
+/* Banner Animations */
+@keyframes textPop { 0%{opacity:0; transform:scale(0.5);}100%{opacity:1; transform:scale(1);} }
+@keyframes subtitlePop {0%{opacity:0; transform:translateY(30px);}100%{opacity:1; transform:translateY(0);}}
+
+/* ================= Cards ================= */
+.container-cards { margin:50px auto; }
+.card {
+  border-radius: 20px; overflow:hidden;
+  box-shadow:0 10px 35px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+   /* background:#3f2317; */
+    background:#b8001c;
+    
+    
+    
+
+    /* background: linear-gradient(270deg,#c4001d,#ff4d6d,#ff9a9a); */
+
+   ; color:#fff;
+}
+.card:hover { transform:translateY(-10px); box-shadow:0 20px 50px rgba(0,0,0,0.7);}
+.card img { width:100%; height:250px; object-fit:cover; transition: all 0.5s ease;}
+.card:hover img { transform: scale(1.1); filter: brightness(1.1); }
+
+/* Frosting drip effect on hover */
+.card::after {
+  content:'';
+  position:absolute; top:0; left:0; width:100%; height:10px;
+  background: #ffb6c1;
+  border-bottom-left-radius:50% 50%; border-bottom-right-radius:50% 50%;
+  transition: height 0.5s ease;
+}
+.card:hover::after { height:20px; }
+
+/* Badge */
+.badge { position:absolute; top:15px; left:15px; background:#ff6f61; padding:5px 10px; border-radius:10px; font-weight:bold; }
+
+/* Card content */
+.content { padding:15px; text-align:center; }
+.content h3 { font-size:1.5rem; margin-bottom:5px; }
+.content p { margin-bottom:10px; color:#fbe6e6; }
+.price { font-weight:bold; margin-bottom:10px; color:#ffdd57; }
+
+/* Quantity Buttons */
+.qty { display:flex; justify-content:center; align-items:center; margin-bottom:15px; }
+.qty button { width:30px; height:30px; border:none; border-radius:5px; background:#eee; cursor:pointer; font-weight:bold; }
+.qty input { width:40px; text-align:center; margin:0 5px; border-radius:5px; border:none; }
+
+/* Buttons */
+.buttons .add, .buttons .view { padding:8px 15px; border:none; border-radius:50px; margin:3px; cursor:pointer; font-weight:600; transition: all 0.3s ease; }
+.buttons .add { background: linear-gradient(90deg,#ff7e5f,#feb47b); color:#fff; }
+.buttons .add:hover { transform: scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.5);}
+.buttons .view { background:#333; color:#fff; }
+.buttons .view:hover { background:#555; }
+
+/* ================= Modal ================= */
+.modal { display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.8);}
+.modal-content { background:#fdfbfb; margin:10% auto; padding:20px; border-radius:20px; width:80%; max-width:500px; text-align:center; animation: popUp 0.3s ease-out;}
+.modal-content img { width:100%; border-radius:10px; margin-bottom:15px; }
+.modal-content h2 { margin:10px 0; }
+.modal-content p { margin:5px 0; color:#555; }
+.modal-content #modalPrice { font-weight:bold; margin-top:10px; color:#e91e63; }
+.close { position:absolute; top:10px; right:20px; font-size:30px; cursor:pointer; color:#333; }
+@keyframes popUp {0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- ================= Navbar ================= -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="#">Cake Shop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="color:white;"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= Banner ================= -->
+<div class="banner-container">
+  <section class="ultra-cake-banner">
+    <div class="banner-content">
+      <h1 class="banner-title">Delicious Cakes 🍰</h1>
+      <p class="banner-subtitle">Handcrafted for your sweetest moments</p>
+      <a href="#cards" class="btn btn-gradient btn-lg">Shop Cakes</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= Cards ================= -->
+<div class="container container-cards" id="cards">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">New</span>
+        <img src="cake (1).jpg" alt="">
+        <div class="content">
+          <h3>Chocolate Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$40</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Chocolate Cake',40,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Chocolate Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',40,'https://images.unsplash.com/photo-1606755962775-6f02fa8a4f25?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Popular</span>
+        <img src="cake (2).jpg" alt="">
+        <div class="content">
+          <h3>Premium cake</h3>
+      <div class="price">$35</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Vanilla Cake',35,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Vanilla Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',35,'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Best</span>
+        <img src="cake (3).jpg" alt="">
+        <div class="content">
+          <h3>Pastry cake</h3>
+          <!-- <p>Elegant & velvety</p> -->
+          <div class="price">$50</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Red Velvet Cake',50,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Red Velvet Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',50,'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ================= Cards ================= -->
+<div class="container container-cards" id="cards">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">New</span>
+        <img src="cake (4).jpg" alt="">
+        <div class="content">
+          <h3>Vanilla Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$40</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Chocolate Cake',40,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Chocolate Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',40,'https://images.unsplash.com/photo-1606755962775-6f02fa8a4f25?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Popular</span>
+        <img src="cake (5).jpg" alt="">
+        <div class="content">
+          <h3>White pastry Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+d          <div class="price">$35</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Vanilla Cake',35,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Vanilla Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',35,'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Best</span>
+        <img src="cake (6).jpg" alt="">
+        <div class="content">
+          <h3>Pink Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$50</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Red Velvet Cake',50,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Red Velvet Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',50,'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ================= Cards ================= -->
+<div class="container container-cards" id="cards">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">New</span>
+        <img src="cake7.jpg" alt="">
+        <div class="content">
+          <h3>Special Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$40</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Chocolate Cake',40,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Chocolate Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',40,'https://images.unsplash.com/photo-1606755962775-6f02fa8a4f25?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Popular</span>
+        <img src="caka (1).jpg" alt="">
+        <div class="content">
+          <h3>Mix Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+d          <div class="price">$35</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Vanilla Cake',35,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Vanilla Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',35,'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Best</span>
+        <img src="caka (2).jpg" alt="">
+        <div class="content">
+          <h3>Red Velvet Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$50</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Red Velvet Cake',50,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Red Velvet Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',50,'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ================= Cards ================= -->
+<div class="container container-cards" id="cards">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">New</span>
+        <img src="cakey (1).jpg" alt="">
+        <div class="content">
+          <h3>Chocolate Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$40</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Chocolate Cake',40,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Chocolate Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',40,'https://images.unsplash.com/photo-1606755962775-6f02fa8a4f25?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Popular</span>
+        <img src="cakey (2).jpg" alt="">
+        <div class="content">
+          <h3>Jelly Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$35</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Vanilla Cake',35,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Vanilla Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',35,'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card position-relative">
+        <span class="badge">Best</span>
+        <img src="cakey (3).jpg" alt="">
+        <div class="content">
+          <h3>Choco bisc Cake</h3>
+          <!-- <p>This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.</p> -->
+          <div class="price">$50</div>
+          <div class="qty">
+            <button onclick="dec(this)">-</button>
+            <input type="text" value="1">
+            <button onclick="inc(this)">+</button>
+          </div>
+          <div class="buttons">
+            <button class="add" onclick="addToCart('Red Velvet Cake',50,this)">Add 🛒</button>
+            <button class="view" onclick="viewProduct('Red Velvet Cake','This premium cake is expertly crafted with the finest, freshest ingredients to deliver an indulgent and unforgettable experience in every bite. Its light, fluffy sponge layers are perfectly paired with rich, velvety cream, creating a smooth texture and balanced sweetness that feels truly luxurious. Designed with elegance and modern aesthetics, this cake instantly elevates the look of any celebration, making it ideal for birthdays, anniversaries, and special occasions. Every cake is freshly baked upon order to ensure maximum freshness, flavor, and quality, while also offering customization options so you can add a personal message or unique touch. From its stunning presentation to its irresistible taste, this cake is more than just a dessert—it’s a statement piece that turns your special moments into lasting memories.',50,'https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80')">View 👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- ================= Modal ================= -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="Product Image">
+    <h2 id="modalName"></h2>
+    <p id="modalDesc"></p>
+    <div id="modalPrice"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Sugar particles
+for(let i=0;i<50;i++){
+  let p=document.createElement('div');
+  p.className='sugar-particle';
+  p.style.left=Math.random()*window.innerWidth+'px';
+  p.style.top=Math.random()*window.innerHeight+'px';
+  p.style.width=(Math.random()*6+4)+'px';
+  p.style.height=(Math.random()*6+4)+'px';
+  p.style.animationDuration=(Math.random()*5+5)+'s';
+  document.body.appendChild(p);
+}
+
+// Quantity Functions
+function inc(btn){ let input=btn.previousElementSibling; input.value=parseInt(input.value)+1; }
+function dec(btn){ let input=btn.nextElementSibling; if(parseInt(input.value)>1) input.value=parseInt(input.value)-1; }
+
+// Add to Cart
+function addToCart(name,price,btn){
+  let qty=btn.parentElement.parentElement.querySelector('input').value;
+  alert(qty+" x "+name+" added to cart. Total: $"+(price*qty));
+}
+
+// Product Modal
+function viewProduct(name,desc,price,img){
+  document.getElementById('modalName').innerText=name;
+  document.getElementById('modalDesc').innerText=desc;
+  document.getElementById('modalPrice').innerText="$"+price;
+  document.getElementById('modalImg').src=img;
+  document.getElementById('productModal').style.display='block';
+}
+
+function closeModal(){ document.getElementById('productModal').style.display='none'; }
+window.onclick=function(event){
+  if(event.target==document.getElementById('productModal')) closeModal();
+}
+</script>
+<footer style="background:#c4001d; color:white; padding:30px 20px; text-align:center;">
+  
+  <!-- About -->
+  <p style="margin-bottom:10px;">Gift Shop - Premium gifts, flowers, cakes & more delivered with love.</p>
+
+  <!-- Contact -->
+  <p style="margin-bottom:10px;">📞 +92 300 1234567 &nbsp; | &nbsp; ✉️ support@giftshop.com &nbsp; | &nbsp; 📍 Karachi, Pakistan</p>
+
+  <!-- Social Media -->
+  <div style="margin-bottom:10px;">
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-instagram"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-twitter"></i></a>
+  </div>
+
+  <!-- Copyright -->
+  <p style="font-size:14px; margin-top:10px;">&copy; 2026 Gift Shop. All Rights Reserved.</p>
+
+
+        <!-- place footer here -->
+      </footer>
+
+</body>
+</html>

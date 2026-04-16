@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Flower Shop 💐</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ================= BODY ================= */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  perspective:1000px;
+  background: linear-gradient(135deg, #ff1c68, #ff758f, #c9184a, #590d22);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ================= NAVBAR ================= */
+.navbar-custom{
+  background: rgba(255, 0, 50, 0.8);
+  padding:15px 0;
+  backdrop-filter: blur(10px);
+}
+.navbar-custom .nav-link{
+  color:#fff !important;
+  margin:0 15px;
+  font-weight:600;
+}
+.navbar-custom .nav-link:hover{
+  color:#ffd6d6 !important;
+}
+
+/* ================= BANNER ================= */
+.banner-container{height:100vh; overflow:hidden;}
+.ultra-banner{
+  height:100%;
+  background:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946') center/cover no-repeat;
+  background-size: cover;
+  position:relative;
+}
+.ultra-banner::before{
+  content:'';
+  position:absolute;
+  width:100%; height:100%;
+  background: linear-gradient(135deg, rgba(255,0,100,0.5), rgba(255,200,220,0.4));
+}
+.banner-content{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:#fff;
+  text-shadow: 0 0 20px #ff99c8, 0 0 40px #ff4d6d;
+}
+.banner-title{font-size:4rem;font-weight:900;}
+.banner-subtitle{font-size:1.8rem;margin-top:10px;}
+.btn-gradient{
+  background: linear-gradient(90deg,#ff758f,#ffb3c6);
+  border:none;
+  border-radius:50px;
+  padding:14px 50px;
+  color:#fff;
+  font-weight:700;
+  box-shadow: 0 0 20px #ff99c8;
+  transition: 0.3s;
+}
+.btn-gradient:hover{
+  transform: scale(1.1);
+  box-shadow: 0 0 40px #ff4d6d;
+}
+
+/* ================= CARDS ================= */
+.card{
+  border-radius:20px;
+  overflow:hidden;
+  background: rgba(255,255,255,0.05);
+  color:#fff;
+  box-shadow:0 10px 40px rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s, box-shadow 0.4s;
+  transform-style: preserve-3d;
+  cursor:pointer;
+}
+.card:hover{
+  transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+  box-shadow:0 20px 60px rgba(255,0,100,0.7);
+}
+.card img{
+  height:250px;
+  object-fit:cover;
+  border-bottom: 2px solid #ff4d6d;
+  transition: transform 0.4s;
+}
+.card:hover img{
+  transform: scale(1.1);
+}
+
+/* ================= BADGE ================= */
+.badge{
+  position:absolute;
+  top:15px; left:15px;
+  background: #ffccd5;
+  color: #000;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:12px;
+}
+
+/* ================= CONTENT ================= */
+.content{text-align:center; padding:15px;}
+.price{color:#ffe066; font-weight:bold; font-size:1.2rem;}
+
+/* ================= QTY ================= */
+.qty{
+  display:flex;
+  justify-content:center;
+  margin-bottom:10px;
+}
+.qty button{
+  width:30px;height:30px;
+  border:none;
+  border-radius:50%;
+  background:#ff4d6d;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+.qty input{
+  width:40px; text-align:center;
+  border:none;
+  border-radius:5px;
+  margin:0 5px;
+}
+
+/* ================= BUTTONS ================= */
+.buttons button{
+  border:none;
+  border-radius:30px;
+  padding:6px 12px;
+  margin:5px;
+  font-weight:600;
+  cursor:pointer;
+}
+.add{background:#ff758f; color:#fff;}
+.view{background:#222; color:#fff;}
+
+/* ================= MODAL ================= */
+.modal{
+  display:none;
+  position:fixed;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  z-index:1000;
+}
+.modal-content{
+  background:#111;
+  margin:5% auto;
+  padding:20px;
+  width:350px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 50px #ff4d6d;
+  color:#fff;
+  transform: scale(0.8);
+  transition: 0.3s;
+}
+.modal.show .modal-content{
+  transform: scale(1);
+}
+.modal-content img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+.close{
+  cursor:pointer;
+  font-size:30px;
+  position:absolute;
+  top:10px; right:20px;
+  color:#ff4d6d;
+  font-weight:bold;
+}
+
+/* ================= FLOATING PETALS & SPARKLES ================= */
+.petal, .sparkle{
+  position:absolute;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:pink;
+  animation: float 12s linear infinite;
+  opacity:0.7;
+}
+.sparkle{
+  background: #ffe066;
+  width:4px; height:4px;
+  animation-duration:8s;
+}
+@keyframes float{
+  0%{transform: translateY(0);}
+  100%{transform: translateY(-1200px);}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<!-- ================= Navbar ================= -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand text-white fw-bold" href="index.html">Bouquet</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon" style="color:white;"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- <nav class="navbar navbar-expand-lg navbar-custom">
+<div class="container">
+<a class="navbar-brand text-white fw-bold">FlowerShop 🌸</a>
+<div class="collapse navbar-collapse justify-content-center">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav link active">Home</a></li>
+<li class="nav-item"><a class="nav link active">About</a></li>
+<li class="nav-item"><a class="nav link active">Store</a></li>
+<li class="nav-item"><a class="nav link active">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav> -->
+
+<!-- BANNER -->
+<div class="banner-container">
+<section class="ultra-banner">
+<div class="banner-content">
+<h1 class="banner-title">Luxury Bouquets 💐</h1>
+<p class="banner-subtitle">Make every moment ultra special</p>
+<a href="#cards" class="btn btn-gradient">Shop Now</a>
+</div>
+</section>
+</div>
+
+<!-- CARDS -->
+<div class="container mt-5" id="cards">
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">New</span>
+<img src="bouquet (1).jpg">
+<div class="content">
+<h3>Black Bouquet</h3>
+<div class="price">$30</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Rose Bouquet',30,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Rose Bouquet','Beautiful romantic roses bouquet',30,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Popular</span>
+<img src="bouquet (2).jpg">
+<div class="content">
+<h3>Blue rose bouquet</h3>
+<div class="price">$45</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Mixed Flowers',45,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Mixed Flowers','Colorful mixed flowers bouquet',45,'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Best</span>
+<img src="bouquet 7 (1).jpg">
+<div class="content">
+<h3>Luxury Bouquet</h3>
+<div class="price">$60</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Luxury Bouquet',60,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Luxury Bouquet','Premium luxury bouquet',60,'https://images.unsplash.com/photo-1490750967868-88aa4486c946')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+
+
+<!-- CARDS -->
+<div class="container mt-5" id="cards">
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">New</span>
+<img src="bouquet (5).jpg">
+<div class="content">
+<h3>Pink Rose Bouquet</h3>
+<div class="price">$30</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Rose Bouquet',30,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Rose Bouquet','Beautiful romantic roses bouquet',30,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Popular</span>
+<img src="bouquet (6).jpg">
+<div class="content">
+<h3>Red rose Flowers</h3>
+<div class="price">$45</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Mixed Flowers',45,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Mixed Flowers','Colorful mixed flowers bouquet',45,'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Best</span>
+<img src="bouquet (5).jpg">
+<div class="content">
+<h3>White Bouquet</h3>
+<div class="price">$60</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Luxury Bouquet',60,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Luxury Bouquet','Premium luxury bouquet',60,'https://images.unsplash.com/photo-1490750967868-88aa4486c946')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+
+
+<!-- CARDS -->
+<div class="container mt-5" id="cards">
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">New</span>
+<img src="bouquet (3).jpg">
+<div class="content">
+<h3>Purple Bouquet</h3>
+<div class="price">$30</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Rose Bouquet',30,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Rose Bouquet','Beautiful romantic roses bouquet',30,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Popular</span>
+<img src="booke (1).jpg">
+<div class="content">
+<h3>Choco bouquet</h3>
+<div class="price">$45</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Mixed Flowers',45,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Mixed Flowers','Colorful mixed flowers bouquet',45,'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Best</span>
+<img src="booke (2).jpg">
+<div class="content">
+<h3>Luxury Bouquet</h3>
+<div class="price">$60</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Luxury Bouquet',60,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Luxury Bouquet','Premium luxury bouquet',60,'https://images.unsplash.com/photo-1490750967868-88aa4486c946')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+
+
+<!-- CARDS -->
+<div class="container mt-5" id="cards">
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">New</span>
+<img src="booke (3).jpg">
+<div class="content">
+<h3>Artificial Bouquet</h3>
+<div class="price">$30</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Rose Bouquet',30,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Rose Bouquet','Beautiful romantic roses bouquet',30,'https://images.unsplash.com/photo-1509042239860-f550ce710b93')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Popular</span>
+<img src="booke (4).jpg">
+<div class="content">
+<h3>Mixed Flowers</h3>
+<div class="price">$45</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Mixed Flowers',45,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Mixed Flowers','Colorful mixed flowers bouquet',45,'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d')">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+<div class="card position-relative">
+<span class="badge">Best</span>
+<img src="booke (5).jpg">
+<div class="content">
+<h3>Luxury Bouquet</h3>
+<div class="price">$60</div>
+<div class="qty">
+<button onclick="dec(this)">-</button>
+<input type="text" value="1">
+<button onclick="inc(this)">+</button>
+</div>
+<div class="buttons">
+<button class="add" onclick="addToCart('Luxury Bouquet',60,this)">Add 🛒</button>
+<button class="view" onclick="viewProduct('Luxury Bouquet','Premium luxury bouquet',60,)">View 👁</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+
+<script>
+/* QTY */
+function inc(btn){
+ let input=btn.previousElementSibling;
+ input.value=parseInt(input.value)+1;
+}
+function dec(btn){
+ let input=btn.nextElementSibling;
+ if(input.value>1) input.value--;
+}
+
+/* ADD TO CART */
+function addToCart(name,price,btn){
+ let qty=btn.parentElement.parentElement.querySelector('input').value;
+ alert(qty+" x "+name+" added = $"+(qty*price));
+}
+
+/* VIEW PRODUCT */
+function viewProduct(n,d,p,i){
+ document.getElementById('name').innerText=n;
+ document.getElementById('desc').innerText=d;
+ document.getElementById('price').innerText="$"+p;
+ document.getElementById('img').src=i;
+ document.getElementById('modal').style.display='block';
+ document.getElementById('modal').classList.add('show');
+}
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+ document.getElementById('modal').classList.remove('show');
+}
+
+/* FLOATING PETALS & SPARKLES */
+for(let i=0;i<40;i++){
+ let p=document.createElement('div');
+ p.className='petal';
+ p.style.left=Math.random()*window.innerWidth+'px';
+ p.style.top=Math.random()*window.innerHeight+'px';
+ document.body.appendChild(p);
+}
+for(let i=0;i<40;i++){
+ let s=document.createElement('div');
+ s.className='sparkle';
+ s.style.left=Math.random()*window.innerWidth+'px';
+ s.style.top=Math.random()*window.innerHeight+'px';
+ document.body.appendChild(s);
+}
+</script>
+<footer style="background:#c4001d; color:white; padding:30px 20px; text-align:center;">
+  
+  <!-- About -->
+  <p style="margin-bottom:10px;">Gift Shop - Premium gifts, flowers, cakes & more delivered with love.</p>
+
+  <!-- Contact -->
+  <p style="margin-bottom:10px;">📞 +92 300 1234567 &nbsp; | &nbsp; ✉️ support@giftshop.com &nbsp; | &nbsp; 📍 Karachi, Pakistan</p>
+
+  <!-- Social Media -->
+  <div style="margin-bottom:10px;">
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-instagram"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-twitter"></i></a>
+  </div>
+
+  <!-- Copyright -->
+  <p style="font-size:14px; margin-top:10px;">&copy; 2026 Gift Shop. All Rights Reserved.</p>
+
+
+
+</body>
+</html>

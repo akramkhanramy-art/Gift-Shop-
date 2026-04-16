@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery - Gift Shop</title>
+<style>
+/* ===== Global Styles ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* background-color: #fefefe; */
+    background:#d81936;
+
+    color: #333;
+}
+
+/* ===== Topbar (Same as Home) ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    background:#ff0026;
+    padding: 10px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.topbar a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.topbar a:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+.topbar a.active {
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 2px solid #ff0000;
+}
+
+/* ===== Page Header ===== */
+.header {
+    text-align: center;
+    padding: 50px 20px 30px 20px;
+    /* background: linear-gradient(90deg, #ff9a9e, #fad0c4); */
+    background: linear-gradient(rgba(196,0,29,0.7), rgba(196,0,29,0.7)),
+
+}
+
+.header h1 {
+    font-size: 3em;
+    margin: 0;
+    text-shadow: 2px 2px 5px rgb(255, 255, 255);
+}
+
+.header p {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+/* ===== Delivery Options ===== */
+.delivery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px 20px;
+    gap: 20px;
+}
+
+.delivery-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+    width: 300px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.delivery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.delivery-card h2 {
+    margin-top: 0;
+    color: #ff4b5c;
+    /* background:#c4001d; */
+
+}
+
+.delivery-card p {
+    font-size: 0.95em;
+    line-height: 1.5em;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f8f8;
+    margin-top: 40px;
+    color: #777;
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <div>
+        <a href="compare.html">Compare</a>
+        <a href="delivery.html" class="active">Delivery</a>
+        <a href="help.html">Help</a>
+        <a href="index.html">Return to home</a>
+
+    </div>
+    <div>
+        <a href="account.html">My Account</a>
+    </div>
+</div>
+
+<!-- Page Header -->
+<div class="header">
+    <h1>Fast & Reliable Delivery</h1>
+    <p>Get your gifts delivered safely to your loved ones, anywhere, anytime.</p>
+</div>
+
+<!-- Delivery Options -->
+<div class="delivery-container">
+    <div class="delivery-card">
+        <h2>Standard Delivery</h2>
+        <p>Delivered within 3-5 business days. Affordable and reliable for all orders.</p>
+    </div>
+    <div class="delivery-card">
+        <h2>Express Delivery</h2>
+        <p>Delivered within 24-48 hours. Perfect for last-minute gifts and urgent orders.</p>
+    </div>
+    <div class="delivery-card">
+        <h2>Same Day Delivery</h2>
+        <p>Order before 12 PM and receive your gift on the same day in selected cities.</p>
+    </div>
+    <div class="delivery-card">
+        <h2>International Delivery</h2>
+        <p>Send gifts across the globe. Delivery times may vary depending on the destination.</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    &copy; 2026 Gift Shop. All Rights Reserved.
+</div>
+
+</body>
+</html>

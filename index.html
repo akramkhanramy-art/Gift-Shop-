@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+<div id="preloader">
+    <div class="logo">🎁 Gift Shop</div>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+    <div class="percent">0%</div>
+</div>
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<style>/* Preloader Fullscreen */
+#preloader {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: linear-gradient(270deg,#c4001d,#ff4d6d,#ff9a9a);
+  /* background: #2f1f17; */
+  /* background: #2f1f17  linear-gradient(270deg,  #4b2f2f,#2f1f17,#ffffff); */
+
+    background-size: 600% 600%;
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    color:white;
+    overflow:hidden;
+    font-family: 'Poppins', sans-serif;
+    animation: gradientShift 8s ease infinite;
+}
+
+/* Gradient Animation */
+@keyframes gradientShift {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Logo with glow + bounce */
+#preloader .logo {
+    font-size:60px;
+    font-weight:bold;
+    margin-bottom:20px;
+    text-shadow:0 0 15px #fff,0 0 30px #ff4d6d,0 0 60px #c4001d;
+    animation: logoBounce 2s ease infinite;
+}
+
+@keyframes logoBounce {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.3);}
+}
+
+/* Shine effect across logo */
+#preloader .logo::after {
+    content:'';
+    position:absolute;
+    width:200px;
+    height:100px;
+    top:0; left:-200px;
+    background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: shine 2s infinite;
+}
+@keyframes shine {
+    0%{left:-200px;}
+    100%{left:100%;}
+}
+
+/* Progress Bar */
+#preloader .progress-container{
+    width:250px;
+    height:10px;
+    background: rgba(255,255,255,0.3);
+    border-radius:5px;
+    overflow:hidden;
+    margin-top:20px;
+}
+#preloader .progress-bar{
+    height:100%;
+    width:0;
+    background:white;
+}
+
+/* Percentage Text */
+#preloader .percent{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* Confetti pieces */
+.confetti-piece {
+    position:absolute;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:white;
+    opacity:0.9;
+    pointer-events:none;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(600px) rotate(360deg); opacity:0;}
+}
+
+/* Fade-out effect */
+.fade-out{
+    opacity:0;
+    visibility:hidden;
+    transition: all 1s ease;
+}</style>
+<script>function createConfettiUltra(){
+    const colors=['#fff','#ffec99','#ff4d6d','#c4001d','#ff9a9a'];
+    for(let i=0;i<50;i++){
+        const confetti=document.createElement('div');
+        confetti.classList.add('confetti-piece');
+        confetti.style.left=Math.random()*window.innerWidth+'px';
+        confetti.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.animationDuration=1+Math.random()*2+'s';
+        confetti.style.width=4+Math.random()*5+'px';
+        confetti.style.height=4+Math.random()*5+'px';
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),2200);
+    }
+}
+
+window.addEventListener('load',function(){
+    const preloader=document.getElementById('preloader');       
+    const progressBar=preloader.querySelector('.progress-bar');
+    const percentText=preloader.querySelector('.percent');
+
+    let width=0;
+    const interval=setInterval(()=>{
+        if(width>=100){
+            clearInterval(interval);
+            // Show confetti on complete
+            createConfettiUltra();
+            setTimeout(()=>{
+                preloader.classList.add('fade-out');
+            },500);
+        } else{
+            width++;
+            progressBar.style.width=width+'%';
+            percentText.textContent=width+'%';
+        }
+    },20); // 20ms per percent = ~2 sec total
+});</script>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!doctype html>
+  <html lang="en">
+    <head>
+      <title>Title</title>
+      <!-- Required meta tags -->
+      <meta charset="utf-8" />
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, shrink-to-fit=no"
+      />
+  
+      <!-- Bootstrap CSS v5.2.1 -->
+      <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+        crossorigin="anonymous"
+      />
+    </head>
+  
+    <body>
+      <header>
+        <!-- place navbar here -->
+      </header>
+      <main>
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Gifts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Top Bar */
+.topbar{
+    background:#b8001c;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    padding:8px 50px;
+    font-size:14px;
+}
+
+.topbar a{
+    color:white;
+    text-decoration:none;
+    margin-right:15px;
+}
+
+/* Navbar */
+.navbar{
+    background:#c4001d;
+
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    padding:15px 0;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    position:relative;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#ffd6d6;
+}
+
+/* NEW badge */
+.new-badge{
+    position:absolute;
+    top:-10px;
+    right:-20px;
+    background:white;
+    color:#c4001d;
+    font-size:10px;
+    padding:2px 6px;
+    border-radius:10px;
+}
+
+/* HERO SECTION */
+.hero{
+    height:90vh;
+    /* background:#2f1f17; */
+
+    background: linear-gradient(rgba(196,0,29,0.7), rgba(196,0,29,0.7)),
+    url('https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1600&q=80');
+
+    background-size: cover;
+    background-position: center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Cart Icon */
+.cart{
+    width:70px;
+    height:70px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    font-size:28px;
+    color:#c4001d;
+
+    animation: pop 1s ease;
+}
+
+/* Heading Animation */
+.hero h1{
+    font-size:70px;
+    font-weight:600;
+    animation: fadeUp 1s ease;
+}
+
+.hero p{
+    margin-top:10px;
+    letter-spacing:3px;
+    font-size:18px;
+    animation: fadeUp 1.3s ease;
+}
+
+.line{
+    width:60px;
+    height:3px;
+    background:white;
+    margin-top:15px;
+    animation: fadeUp 1.6s ease;
+}
+
+/* Gift Image LEFT */
+.gifts{
+    position:absolute;
+    bottom:0;
+    left:40px;
+}
+
+.gift-img{
+    width:180px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Button (extra premium) */
+.btn{
+    margin-top:25px;
+    padding:12px 30px;
+    background:white;
+    color:#c4001d;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+/* .btn:hover{
+    background:#f13434;
+} */
+.btn-gradient:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+  background: linear-gradient(90deg, #f9d423, #ff4e50);
+}
+
+/* Animation */
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <div>
+        <a href="compare.html">Compare</a>
+        
+        <a href="Delivery.html">Delivery</a>
+        <a href="help.html">Help</a>
+    </div>
+    <div>
+        <a href="#">My Account</a>
+    </div>
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+    <a href="index.html-active">Home</a>
+    <a href="aboutus.html">About us</a>
+    <a href="store.html">store</a>
+    
+    
+        <span class="new-badge">new</span>
+    </a>
+    <a href="contact.html">Contact</a>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+
+    <div class="cart">🛒</div>
+
+    <h1>Perfect Gifts</h1>
+    <p>The best choice on the web</p>
+    <div class="line"></div>
+
+
+
+    <a href="store.html" class="btn btn-gradient btn-lg">Shop Now </a>
+
+       <!-- <a href="store.html"><button>Shop Now</button></a>  -->
+     
+
+    <!-- Gift Image -->
+    <div class="gifts">
+        <img src="https://pngimg.com/uploads/gift/gift_PNG100248.png" class="gift-img">
+    </div>
+
+</div>
+
+</body>
+</html>
+      </main>
+      
+         <!-- Simple Gift Shop Footer -->
+<footer style="background:#c4001d; color:white; padding:30px 20px; text-align:center;">
+  
+  <!-- About -->
+  <p style="margin-bottom:10px;">Gift Shop - Premium gifts, flowers, cakes & more delivered with love.</p>
+
+  <!-- Contact -->
+  <p style="margin-bottom:10px;">📞 +92 300 1234567 &nbsp; | &nbsp; ✉️ support@giftshop.com &nbsp; | &nbsp; 📍 Karachi, Pakistan</p>
+
+  <!-- Social Media -->
+  <div style="margin-bottom:10px;">
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-instagram"></i></a>
+    <a href="#" style="color:white; margin:0 8px; text-decoration:none; font-size:18px;"><i class="fab fa-twitter"></i></a>
+  </div>
+
+  <!-- Copyright -->
+  <p style="font-size:14px; margin-top:10px;">&copy; 2026 Gift Shop. All Rights Reserved.</p>
+
+
+        <!-- place footer here -->
+      </footer>
+      <!-- Bootstrap JavaScript Libraries -->
+      <script
+        src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"
+      ></script>
+  
+      <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"
+      ></script>
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+ 
+</body>
+</html>
+    </body>
+  </html>
+  
+</body>
+</html>
+</body>
+</html>

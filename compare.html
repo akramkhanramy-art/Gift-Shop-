@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Products - Gift Shop</title>
+<style>
+/* ===== Global Styles ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fefefe;
+    color: #333;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f8f8f8;
+    padding: 10px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.topbar a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.topbar a:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+.topbar a.active {
+    color: #ff0000;
+    font-weight: bold;
+    border-bottom: 2px solid #ff0000;
+}
+
+/* ===== Page Header ===== */
+.header {
+    text-align: center;
+    padding: 50px 20px 30px 20px;
+    background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+    color: #fff;
+}
+
+.header h1 {
+    font-size: 3em;
+    margin: 0;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.header p {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+/* ===== Compare Table ===== */
+.compare-container {
+    padding: 30px 20px;
+    overflow-x: auto;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.compare-table th, .compare-table td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.compare-table th {
+    background-color: #ff6b6b;
+    color: #fff;
+    font-size: 1.1em;
+}
+
+.compare-table tr:hover {
+    background-color: #f9f9f9;
+    transform: scale(1.01);
+    transition: all 0.3s ease;
+}
+
+.compare-table td img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f8f8;
+    margin-top: 40px;
+    color: #777;
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <div>
+        <a href="compare.html" class="active">Compare</a>
+        <!-- <a href="wishlist.html">Wishlist</a> -->
+        <a href="delivery.html">Delivery</a>
+        <a href="help.html">Help</a>
+        <a href="index.html">Return to Home</a>
+
+    </div>
+    <div>
+        <a href="account.html">My Account</a>
+    </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+    <h1>Compare Our Best Gifts</h1>
+    <p>See the differences and pick the perfect gift for your loved ones.</p>
+</div>
+
+<!-- Compare Table -->
+<div class="compare-container">
+    <table class="compare-table">
+        <tr>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Price</th>
+            <th>Delivery</th>
+            <th>Rating</th>
+        </tr>
+        <tr>
+            <td>Chocolate Gift Box</td>
+            <td><img src="95.webp" alt="Chocolate Gift Box"></td>
+            <td>$25</td>
+            <td>Standard</td>
+            <td>⭐⭐⭐⭐☆</td>
+        </tr>
+        <tr>
+            <td>Flower Bouquet</td>
+            <td><img src="https://images.unsplash.com/photo-1606755962775-6f9f2f5c2c9e" alt="Flower Bouquet"></td>
+            <td>$40</td>
+            <td>Express</td>
+            <td>⭐⭐⭐⭐⭐</td>
+        </tr>
+        <tr>
+            <td>Teddy Bear</td>
+            <td><img src="https://images.unsplash.com/photo-1617196033377-fdd25d59f1c8" alt="Teddy Bear"></td>
+            <td>$30</td>
+            <td>Same Day</td>
+            <td>⭐⭐⭐⭐☆</td>
+        </tr>
+        <tr>
+            <td>Gift Hamper</td>
+            <td><img src="https://images.unsplash.com/photo-1611605691624-bc93edda6d16" alt="Gift Hamper"></td>
+            <td>$50</td>
+            <td>International</td>
+            <td>⭐⭐⭐⭐⭐</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    &copy; 2026 Gift Shop. All Rights Reserved.
+</div>
+
+</body>
+</html>
